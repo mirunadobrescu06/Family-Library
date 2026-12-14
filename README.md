@@ -1,6 +1,6 @@
 # Family Library
 
-An Android app for my family's book collection. All  of us can browse, search and edit the list from our phones, and every change shows up for everyone.
+An Android app for my family's book collection. All of us can browse, search and edit the list from our phones, and every change shows up for everyone.
 
 
 <p float="left">
@@ -26,11 +26,12 @@ That helped, but only partly. The spreadsheet was awkward to open on a phone, an
 - **Sort:** recently opened and added (default), last added, first added, last modified, last opened, title, author, year or location
 - **Filter:** by location, or by who added the book
 - **Add, edit, duplicate and delete books**
-- **Sign in with just your name:** no password
+- **Sign in with just your name:** no password needed
 - **Sync:** changes from any phone, or from the spreadsheet itself, show up on the others within about 15 seconds
 - **Pull down to refresh**
 - **Open the Google Sheet** straight from the app
-- **Import books from other Excel or CSV files:** duplicates are skipped!!!
+- **Import books from other Excel or CSV files:** duplicates are skipped
+
 ## Design choices
  
 **Google Sheet as the "database".** My family already had the list in a spreadsheet and were used to it. Keeping the data in a Google Sheet means they can still edit it there or download it as Excel, while the app reads and writes the same sheet. A small Google Apps Script on the sheet acts as the app's backend.
@@ -39,7 +40,7 @@ That helped, but only partly. The spreadsheet was awkward to open on a phone, an
  
 **Checking for changes every 15 seconds.** Google Sheets can't push updates to the phones, so while the app is open it asks the sheet whether anything changed. It only downloads the full list when something did, which keeps it quick and light on data.
  
-**Instant updates.** When you add, edit or delete a book, the change shows straight away and is sent to the sheet in the background. If saving fails, the app undoes it and tells you.
+**Instant updates.** When you add, edit or delete a book, the change shows straight away and is sent to the sheet in the background. If saving fails, the app undoes the change and tells you.
  
 **My own Excel reader.** An `.xlsx` file is a zip of XML files, so I wrote a small reader instead of adding a big library like Apache POI, which would have made the app a lot bigger.
  
@@ -55,6 +56,7 @@ That helped, but only partly. The spreadsheet was awkward to open on a phone, an
 - editing the sheet directly and checking the app picks it up
 - search, filters and every sort option
 - importing Excel and CSV files
+
 **Real data.** The app runs on our actual collection of 600+ books, imported from the spreadsheet we already had.
  
 ## Built with
@@ -63,6 +65,7 @@ That helped, but only partly. The spreadsheet was awkward to open on a phone, an
 - Jetpack Compose + Material 3
 - Android ViewModel (MVVM) + Kotlin coroutines
 - Google Sheets + Google Apps Script
+
 ## Project structure
  
 ```
